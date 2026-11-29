@@ -715,6 +715,14 @@
                 canvas.style.height = h + 'px';
             }
 
+            function canvasPoint(pointer) {
+                var bounds = canvas.getBoundingClientRect();
+                return {
+                    x: (pointer.clientX - bounds.left) * canvas.width / bounds.width,
+                    y: (pointer.clientY - bounds.top) * canvas.height / bounds.height
+                };
+            }
+
             function redraw() {
                 const phraseTextColor = '#f43'; // red
                 const lessonTextColor = '#07d'; // blue
@@ -1642,7 +1650,6 @@
                     }
                 }
                 if (location.search == '?clear-settings') localStorage.clear();
-                var ratio = devicePixelRatio;
                 canvas = document.getElementById('canvas');
                 var firstPress = true;
                 var noTouch = true; // until first event
@@ -1651,9 +1658,7 @@
                     if (!firstPress) {
                         e.preventDefault();
                         for (var i = 0; i < e.touches.length; i++) {
-                            var p = e.touches[i];
-                            var x = p.pageX * ratio;
-                            var y = p.pageY * ratio;
+                            var { x, y } = canvasPoint(e.touches[i]);
                             if (!hitTestOnScreenKeys(x, y, true)) repeatTouch(x, y);
                         }
                     }
@@ -1662,8 +1667,7 @@
                     // audio and speech must be enabled during first user interaction
                     // and ontouchstart doesn't seem to count, so first touch does this
                     // and repeating doesn't work. Thereafter, ontouchstart takes over.
-                    var x = e.x * ratio;
-                    var y = e.y * ratio;
+                    var { x, y } = canvasPoint(e);
                     if (firstPress) {
                         firstPress = false;
                         e.preventDefault();
@@ -1682,9 +1686,7 @@
                     if (!firstRelease) {
                         e.preventDefault();
                         for (var i = 0; i < e.changedTouches.length; i++) {
-                            var p = e.changedTouches[i];
-                            var x = p.pageX * ratio;
-                            var y = p.pageY * ratio;
+                            var { x, y } = canvasPoint(e.changedTouches[i]);
                             if (!hitTestOnScreenKeys(x, y, false)) cancelRepeat();
                         }
                     }
@@ -1694,8 +1696,7 @@
                     if (firstRelease || noTouch) {
                         firstRelease = false;
                         e.preventDefault();
-                        var x = e.x * ratio;
-                        var y = e.y * ratio;
+                        var { x, y } = canvasPoint(e);
                         if (!hitTestOnScreenKeys(x, y, false)) cancelRepeat();
                     }
                 }
