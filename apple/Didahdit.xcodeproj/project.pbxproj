@@ -1,0 +1,643 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DAD170000000000000000002 /* DidahditApp.swift in iPhone */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000001 /* DidahditApp.swift */;
+		};
+		DAD17000000000000000000E /* Assets.xcassets in iPhone */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD17000000000000000000D /* Assets.xcassets */;
+		};
+		DAD170000000000000000011 /* PrivacyInfo.xcprivacy in iPhone */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000010 /* PrivacyInfo.xcprivacy */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		DAD170000000000000000001 /* DidahditApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DidahditApp.swift;
+			sourceTree = "<group>";
+		};
+		DAD17000000000000000000D /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		DAD170000000000000000010 /* PrivacyInfo.xcprivacy */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+		DAD170000000000000000013 /* Didahdit.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "Didahdit.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		DAD170000000000000000017 /* Main Group */ = {
+			isa = PBXGroup;
+			children = (DAD170000000000000000015 /* Shared */, DAD17000000000000000004B /* Watch */, DAD170000000000000000072 /* Complication */, DAD170000000000000000016 /* Products */, );
+			sourceTree = "<group>";
+		};
+		DAD170000000000000000015 /* Shared */ = {
+			isa = PBXGroup;
+			children = (DAD170000000000000000001 /* DidahditApp.swift */, DAD17000000000000000000D /* Assets.xcassets */, DAD170000000000000000010 /* PrivacyInfo.xcprivacy */, );
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DAD170000000000000000016 /* Products */ = {
+			isa = PBXGroup;
+			children = (DAD170000000000000000013 /* Didahdit.app */, DAD17000000000000000004C /* Didahdit Watch.app */, DAD170000000000000000073 /* DidahditLauncher.appex */, );
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DAD170000000000000000021 /* Didahdit */ = {
+			isa = PBXNativeTarget;
+			name = "Didahdit";
+			productName = "Didahdit";
+			productType = "com.apple.product-type.application";
+			productReference = DAD170000000000000000013 /* Didahdit.app */;
+			buildConfigurationList = DAD170000000000000000020 /* iPhone Configurations */;
+			buildPhases = (DAD17000000000000000001E /* iPhone Sources */, DAD17000000000000000001F /* iPhone Resources */, DAD170000000000000000030 /* Package website */, DAD170000000000000000061 /* Embed Watch Content */, );
+			buildRules = ();
+			dependencies = (DAD17000000000000000005F /* Watch target dependency */, );
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DAD170000000000000000018 /* Project */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 2720; };
+			buildConfigurationList = DAD170000000000000000029 /* Project Configurations */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			knownRegions = (en, Base, );
+			mainGroup = DAD170000000000000000017 /* Main Group */;
+			productRefGroup = DAD170000000000000000016 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (DAD170000000000000000021 /* Didahdit */, DAD17000000000000000005D /* Didahdit Watch */, DAD170000000000000000079 /* DidahditLauncher */, );
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DAD17000000000000000001F /* iPhone Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (DAD17000000000000000000E /* Assets.xcassets in iPhone */, DAD170000000000000000011 /* PrivacyInfo.xcprivacy in iPhone */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		DAD170000000000000000030 /* Package website */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			name = "Package website";
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Website/index.html", );
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/package-website.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DAD17000000000000000001E /* iPhone Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (DAD170000000000000000002 /* DidahditApp.swift in iPhone */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		DAD170000000000000000022 /* iPhone Debug */ = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = 5893CU5L2Z;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Didahdit;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tmf.didahdit;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+		};
+		DAD170000000000000000023 /* iPhone Release */ = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = 5893CU5L2Z;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Didahdit;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tmf.didahdit;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+		};
+		DAD17000000000000000002A /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+		};
+		DAD17000000000000000002B /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DAD170000000000000000020 /* iPhone Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (DAD170000000000000000022 /* iPhone Debug */, DAD170000000000000000023 /* iPhone Release */, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DAD170000000000000000029 /* Project Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (DAD17000000000000000002A /* Project Debug */, DAD17000000000000000002B /* Project Release */, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+		DAD170000000000000000040 /* WatchApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = WatchApp.swift;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000041 /* ScriptEngine.c */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.c;
+			path = ScriptEngine.c;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000042 /* ScriptEngine.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			path = ScriptEngine.h;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000043 /* quickjs.c */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.c;
+			path = QuickJS/quickjs.c;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000044 /* dtoa.c */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.c;
+			path = QuickJS/dtoa.c;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000045 /* libregexp.c */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.c;
+			path = QuickJS/libregexp.c;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000046 /* libunicode.c */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.c;
+			path = QuickJS/libunicode.c;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000047 /* cutils.c */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.c;
+			path = QuickJS/cutils.c;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000048 /* CanvasHost.js */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.javascript;
+			path = CanvasHost.js;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000049 /* WatchSounder.js */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.javascript;
+			path = WatchSounder.js;
+			sourceTree = "<group>";
+		};
+
+		DAD17000000000000000004A /* QuickJS License */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			name = "QuickJS License";
+			path = QuickJS/LICENSE;
+			sourceTree = "<group>";
+		};
+
+		DAD17000000000000000004B /* Watch */ = {
+			isa = PBXGroup;
+			children = (DAD170000000000000000040 /* WatchApp.swift */, DAD170000000000000000041 /* ScriptEngine.c */, DAD170000000000000000042 /* ScriptEngine.h */, DAD170000000000000000066 /* ToneSignal.h */, DAD170000000000000000067 /* ToneSignal.c */, DAD170000000000000000048 /* CanvasHost.js */, DAD170000000000000000049 /* WatchSounder.js */, DAD170000000000000000043 /* quickjs.c */, DAD170000000000000000044 /* dtoa.c */, DAD170000000000000000045 /* libregexp.c */, DAD170000000000000000046 /* libunicode.c */, DAD170000000000000000047 /* cutils.c */, DAD17000000000000000004A /* QuickJS License */, );
+			path = Watch;
+			sourceTree = "<group>";
+		};
+
+		DAD17000000000000000004C /* Didahdit Watch.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "Didahdit Watch.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+
+		DAD17000000000000000004D /* WatchApp.swift in Watch Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000040 /* WatchApp.swift */;
+		};
+
+		DAD17000000000000000004E /* ScriptEngine.c in Watch Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000041 /* ScriptEngine.c */;
+		};
+
+		DAD17000000000000000004F /* quickjs.c in Watch Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000043 /* quickjs.c */;
+		};
+
+		DAD170000000000000000050 /* dtoa.c in Watch Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000044 /* dtoa.c */;
+		};
+
+		DAD170000000000000000051 /* libregexp.c in Watch Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000045 /* libregexp.c */;
+		};
+
+		DAD170000000000000000052 /* libunicode.c in Watch Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000046 /* libunicode.c */;
+		};
+
+		DAD170000000000000000053 /* cutils.c in Watch Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000047 /* cutils.c */;
+		};
+
+		DAD170000000000000000054 /* Assets.xcassets in Watch Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD17000000000000000000D /* Assets.xcassets */;
+		};
+
+		DAD170000000000000000055 /* PrivacyInfo.xcprivacy in Watch Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000010 /* PrivacyInfo.xcprivacy */;
+		};
+
+		DAD170000000000000000056 /* QuickJS License in Watch Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD17000000000000000004A /* QuickJS License */;
+		};
+
+		DAD170000000000000000057 /* Watch Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (DAD17000000000000000004D /* WatchApp.swift in Watch Sources */, DAD17000000000000000004E /* ScriptEngine.c in Watch Sources */, DAD170000000000000000068 /* ToneSignal.c in Watch Sources */, DAD17000000000000000004F /* quickjs.c in Watch Sources */, DAD170000000000000000050 /* dtoa.c in Watch Sources */, DAD170000000000000000051 /* libregexp.c in Watch Sources */, DAD170000000000000000052 /* libunicode.c in Watch Sources */, DAD170000000000000000053 /* cutils.c in Watch Sources */, );
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		DAD170000000000000000058 /* Watch Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (DAD170000000000000000054 /* Assets.xcassets in Watch Resources */, DAD170000000000000000055 /* PrivacyInfo.xcprivacy in Watch Resources */, DAD170000000000000000056 /* QuickJS License in Watch Resources */, );
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		DAD170000000000000000059 /* Package Watch canvas */ = {
+			isa = PBXShellScriptBuildPhase;
+			files = ();
+			alwaysOutOfDate = 1;
+			name = "Package Watch canvas";
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/CanvasSite/main.js", );
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/package-watch-canvas.sh\"";
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		DAD17000000000000000005A /* Watch Debug */ = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = 5893CU5L2Z;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				GCC_PREFIX_HEADER = Watch/QuickJSConfig.h;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
+				INFOPLIST_KEY_CFBundleDisplayName = Didahdit;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.tmf.didahdit;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tmf.didahdit.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_OBJC_BRIDGING_HEADER = Watch/ScriptEngine.h;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+		};
+
+		DAD17000000000000000005B /* Watch Release */ = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = 5893CU5L2Z;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				GCC_PREFIX_HEADER = Watch/QuickJSConfig.h;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
+				INFOPLIST_KEY_CFBundleDisplayName = Didahdit;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.tmf.didahdit;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tmf.didahdit.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_OBJC_BRIDGING_HEADER = Watch/ScriptEngine.h;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+		};
+
+		DAD17000000000000000005C /* Watch Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (DAD17000000000000000005A /* Watch Debug */, DAD17000000000000000005B /* Watch Release */, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		DAD17000000000000000005D /* Didahdit Watch */ = {
+			isa = PBXNativeTarget;
+			name = "Didahdit Watch";
+			productName = "Didahdit Watch";
+			productType = "com.apple.product-type.application";
+			productReference = DAD17000000000000000004C /* Didahdit Watch.app */;
+			buildConfigurationList = DAD17000000000000000005C /* Watch Configurations */;
+			buildPhases = (DAD170000000000000000057 /* Watch Sources */, DAD170000000000000000058 /* Watch Resources */, DAD170000000000000000059 /* Package Watch canvas */, DAD17000000000000000007D /* Embed Watch Extensions */, );
+			buildRules = ();
+			dependencies = (DAD17000000000000000007B /* Launcher target dependency */, );
+		};
+
+		DAD17000000000000000005E /* Watch target proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DAD170000000000000000018 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = DAD17000000000000000005D /* Didahdit Watch */;
+			remoteInfo = "Didahdit Watch";
+		};
+
+		DAD17000000000000000005F /* Watch target dependency */ = {
+			isa = PBXTargetDependency;
+			target = DAD17000000000000000005D /* Didahdit Watch */;
+			targetProxy = DAD17000000000000000005E /* Watch target proxy */;
+		};
+
+		DAD170000000000000000060 /* Watch app in Embed Watch Content */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD17000000000000000004C /* Didahdit Watch.app */;
+			settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };
+		};
+
+		DAD170000000000000000061 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (DAD170000000000000000060 /* Watch app in Embed Watch Content */, );
+			name = "Embed Watch Content";
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DAD170000000000000000066 /* ToneSignal.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			path = ToneSignal.h;
+			sourceTree = "<group>";
+		};
+		DAD170000000000000000067 /* ToneSignal.c */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.c;
+			path = ToneSignal.c;
+			sourceTree = "<group>";
+		};
+		DAD170000000000000000068 /* ToneSignal.c in Watch Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000067 /* ToneSignal.c */;
+		};
+
+		DAD170000000000000000070 /* DidahditLauncher.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DidahditLauncher.swift;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000071 /* Complication Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000072 /* Complication */ = {
+			isa = PBXGroup;
+			children = (DAD170000000000000000070 /* DidahditLauncher.swift */, DAD170000000000000000071 /* Complication Info.plist */, );
+			path = Complication;
+			sourceTree = "<group>";
+		};
+
+		DAD170000000000000000073 /* DidahditLauncher.appex */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = DidahditLauncher.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+
+		DAD170000000000000000074 /* DidahditLauncher.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000070 /* DidahditLauncher.swift */;
+		};
+
+		DAD170000000000000000075 /* Launcher Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (DAD170000000000000000074 /* DidahditLauncher.swift in Sources */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		DAD170000000000000000076 /* Launcher Debug */ = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = 5893CU5L2Z;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Complication/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Didahdit;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tmf.didahdit.watchkitapp.launcher;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+		};
+
+		DAD170000000000000000077 /* Launcher Release */ = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = 5893CU5L2Z;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Complication/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Didahdit;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tmf.didahdit.watchkitapp.launcher;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+		};
+
+		DAD170000000000000000078 /* Launcher Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (DAD170000000000000000076 /* Launcher Debug */, DAD170000000000000000077 /* Launcher Release */, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		DAD170000000000000000079 /* DidahditLauncher */ = {
+			isa = PBXNativeTarget;
+			name = DidahditLauncher;
+			productName = DidahditLauncher;
+			productType = "com.apple.product-type.app-extension";
+			productReference = DAD170000000000000000073 /* DidahditLauncher.appex */;
+			buildConfigurationList = DAD170000000000000000078 /* Launcher Configurations */;
+			buildPhases = (DAD170000000000000000075 /* Launcher Sources */, );
+			buildRules = ();
+			dependencies = ();
+		};
+
+		DAD17000000000000000007A /* Launcher target proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DAD170000000000000000018 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = DAD170000000000000000079 /* DidahditLauncher */;
+			remoteInfo = DidahditLauncher;
+		};
+
+		DAD17000000000000000007B /* Launcher target dependency */ = {
+			isa = PBXTargetDependency;
+			target = DAD170000000000000000079 /* DidahditLauncher */;
+			targetProxy = DAD17000000000000000007A /* Launcher target proxy */;
+		};
+
+		DAD17000000000000000007C /* Launcher in Embed Watch Extensions */ = {
+			isa = PBXBuildFile;
+			fileRef = DAD170000000000000000073 /* DidahditLauncher.appex */;
+			settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };
+		};
+
+		DAD17000000000000000007D /* Embed Watch Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (DAD17000000000000000007C /* Launcher in Embed Watch Extensions */, );
+			name = "Embed Watch Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+	};
+	rootObject = DAD170000000000000000018 /* Project */;
+}

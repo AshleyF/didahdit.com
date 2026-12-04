@@ -12,6 +12,7 @@ class Keyer {
         this.currentlyHeld = { 'dit': false, 'dah': false };
         this.pending = false;
         this.breakTimer = null;
+        this.updateTimer = null;
         this.lastHeldTime = -1;
         this.setSpeed(25, 25, 25); // default
     }
@@ -53,7 +54,10 @@ class Keyer {
             var element = this.queue.shift();
             this.toneCallback(element);
             var elementTime = this.elementTiming[element];
-            setTimeout(() => this.#keyerUpdate(), (elementTime + this.elementTiming.element) * 1000); // after element + element space
+            this.updateTimer = setTimeout(() => {
+                this.updateTimer = null;
+                this.#keyerUpdate();
+            }, (elementTime + this.elementTiming.element) * 1000); // after element + element space
             this.#setBreakTimers(elementTime);
         } else {
             if (squeezing) {
@@ -106,6 +110,18 @@ class Keyer {
             this.lastPressed = element;
             this.#enqueue(element);
         }
+    }
+
+    reset() {
+        clearTimeout(this.updateTimer);
+        this.#clearBreakTimers();
+        this.updateTimer = null;
+        this.breakTimer = null;
+        this.queue.length = 0;
+        this.currentlyHeld.dit = this.currentlyHeld.dah = false;
+        this.lastPressed = this.lastQueued = null;
+        this.squeezedLastElement = this.pending = false;
+        this.lastHeldTime = -1;
     }
 
     get held() {
