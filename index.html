@@ -169,8 +169,17 @@
             var manuallyEnableAudio = false;
             var audioWasJustManuallyEnabled = false;
             function startAudio() {
-                if (!_sounder.isStarted) {
-                    _sounder.start();
+                try {
+                    if (navigator.audioSession) {
+                        navigator.audioSession.type = 'playback';
+                    }
+                } catch {
+                    // Keep playing if the browser rejects the hint.
+                }
+
+                const wasStarted = _sounder.isStarted;
+                _sounder.start();
+                if (!wasStarted) {
                     _sounder.pitch = getPitch();
                     if (manuallyEnableAudio) {
                         manuallyEnableAudio = false; // TOOD: check audioCtx.state == 'running' or != 'suspended'
@@ -1531,6 +1540,7 @@
                                         ui.keying = ui.playing = !ui.playing;
                                         if (ui.playing) noSleep.enable(); else noSleep.disable();
                                         if (ui.playing) {
+                                            startAudio();
                                             playPhrase(getCurrentPhrase(), true);
                                         }
                                     }
