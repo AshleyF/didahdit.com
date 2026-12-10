@@ -1,5 +1,6 @@
 class Sounder {
-    constructor() {
+    constructor(recovery) {
+        this.recovery = recovery;
         this.ramp = 0.01;
         this.audioStarted = false;
         this.t = 0;
@@ -10,20 +11,20 @@ class Sounder {
     }
 
     start() {
-        //if (this.audioStarted && (Date.now() - this.lastStartTime) > 10000) {
-        //    this.stop(); // restart audio after timeout to avoid "stalls"
-        //}
-        //this.lastStartTime = Date.now();
-        if (!this.audioStarted) { // || this.audioCtx.state != 'running') {
-            this.audioCtx = new (window.AudioContext || window.audioContext || window.webkitAudioContext)();
+        if (!this.audioStarted || this.recovery?.stale) {
+            const volume = this.audioStarted ? this.volume : 1;
+            const pitch = this.audioStarted ? this.pitch : 600;
+            this.audioCtx = this.recovery
+                ? this.recovery.createContext(this.audioCtx)
+                : new (window.AudioContext || window.audioContext || window.webkitAudioContext)();
             this.gainVolume = this.audioCtx.createGain();
-            this.gainVolume.gain.value = 1;
+            this.gainVolume.gain.value = volume;
             this.gainVolume.connect(this.audioCtx.destination);
             this.gainMain = this.audioCtx.createGain();
             this.gainMain.gain.value = 0;
             this.gainMain.connect(this.gainVolume);
             this.toneOscillator = this.audioCtx.createOscillator();
-            this.toneOscillator.frequency.value = 600;
+            this.toneOscillator.frequency.value = pitch;
             this.toneOscillator.connect(this.gainMain);
             this.toneOscillator.start(0);
             this.dingGain = this.audioCtx.createGain();
@@ -49,6 +50,15 @@ class Sounder {
     }
 
     get isStarted() { return this.audioStarted; }
+
+    markStale() {
+        if (!this.recovery) return;
+        if (this.audioStarted) {
+            this.recovery.markStale(this.audioCtx, this.gainMain.gain, this.dingGain.gain, this.dongGain.gain);
+        } else {
+            this.recovery.markStale();
+        }
+    }
 
     stop() {
         //if (this.audioStarted) {

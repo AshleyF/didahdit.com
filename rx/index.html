@@ -6,6 +6,7 @@
         <link rel="shortcut icon" href="../icons/rx.svg"> 
         <link rel="apple-touch-icon" href="../icons/rx.svg">
         <script src="../script/NoSleep.min.js"></script>
+        <script src="../utility/audio-recovery.js"></script>
         <script>
             var library = [
                 { id: 'CWOPS',
@@ -178,9 +179,10 @@
             var dingGain;
             var dingOscillator;
             var audioStarted = false;
+            const audioRecovery = new PlaybackAudioRecovery();
             function audio() {
-                if (!audioStarted) {
-                    audioCtx = new (AudioContext || webkitAudioContext)();
+                if (!audioStarted || audioRecovery.stale) {
+                    audioCtx = audioRecovery.createContext(audioCtx);
                     toneOscillator = audioCtx.createOscillator();
                     dingOscillator = audioCtx.createOscillator();
                     toneOscillator.frequency.value = getPitch();
@@ -198,16 +200,15 @@
                     audioStarted = true;
                     say('');
                 }
+                if (audioCtx.state !== 'running') audioCtx.resume();
                 return audioCtx.currentTime;
             }
 
             var t = 0;
             function stopAudio() {
-                if (audioStarted) {
-                    audioCtx.close();
-                    t = 0;
-                    audioStarted = false;
-                }
+                if (audioStarted) audioRecovery.markStale(audioCtx, toneGain.gain, dingGain.gain);
+                else audioRecovery.markStale();
+                t = 0;
             }
 
             function playTone(len) {
@@ -1340,6 +1341,7 @@
                                     ui.playing = !ui.playing;
                                     if (ui.playing) noSleep.enable(); else noSleep.disable();
                                     if (ui.playing) {
+                                        audio();
                                         playPhrase(getCurrentPhrase(), true);
                                     }
                                     redraw();
@@ -1549,16 +1551,20 @@
                 setSpeed(getSpeed());
                 setFarnsworth(getFarnsworth());
                 setWordsworth(getWordsworth());
-                document.onvisibilitychange = function(e) {
-                    if (document.hidden) {
-                        cancelRepeat();
-                        stopPhrase();
-                        stopAudio();
-                        ui.playing = false;
-                        noSleep.disable();
-                        redraw();
-                    }
+                function pauseForBackground() {
+                    cancelRepeat();
+                    stopPhrase();
+                    stopAudio();
+                    window.speechSynthesis?.cancel();
+                    firstPress = true;
+                    ui.playing = false;
+                    noSleep.disable();
+                    redraw();
+                }
+                document.onvisibilitychange = function() {
+                    if (document.hidden) pauseForBackground();
                 };
+                window.addEventListener('pagehide', pauseForBackground);
                 window.onblur = function(e) {
                     cancelRepeat();
                 }

@@ -10,6 +10,7 @@
         <script src="./utility/keyer.js"></script>
         <script src="./utility/debouncer.js"></script>
         <script src="./utility/coder.js"></script>
+        <script src="./utility/audio-recovery.js"></script>
         <script src="./utility/sounder.js"></script>
         <script src="./content/library.js"></script>
         <script>
@@ -18,6 +19,7 @@
             var keyedCharacterError = false;
             var ditDitDitCount = 0;
             var errorTimeout = null;
+            var keyingAdvanceTimeout = null;
             var decoder = new Decoder(value => {
                 var done = false;
                 function advanceCount(char) {
@@ -36,7 +38,7 @@
                             if (ui.count == phrase.length) {
                                 done = true;
                                 _sounder.ding();
-                                setTimeout(function () {
+                                keyingAdvanceTimeout = setTimeout(function () {
                                     if (nextPhrase()) {
                                         redraw();
                                     } else {
@@ -165,18 +167,11 @@
                 //alert(message);
             }
 
-            var _sounder = new Sounder();
+            const audioRecovery = typeof PlaybackAudioRecovery === 'undefined' ? undefined : new PlaybackAudioRecovery();
+            var _sounder = new Sounder(audioRecovery);
             var manuallyEnableAudio = false;
             var audioWasJustManuallyEnabled = false;
             function startAudio() {
-                try {
-                    if (navigator.audioSession) {
-                        navigator.audioSession.type = 'playback';
-                    }
-                } catch {
-                    // Keep playing if the browser rejects the hint.
-                }
-
                 const wasStarted = _sounder.isStarted;
                 _sounder.start();
                 if (!wasStarted) {
@@ -1717,18 +1712,34 @@
                 setSpeed(getSpeed());
                 setFarnsworth(getFarnsworth());
                 setWordsworth(getWordsworth());
-                document.onvisibilitychange = function(e) {
-                    if (document.hidden) {
-                        cancelRepeat();
-                        stopPhrase();
-                        stopAudio();
-                        ui.keying = ui.playing = false;
-                        ui.count = 0;
-                        keyedCharacter = '';
-                        noSleep.disable();
-                        redraw();
+                function pauseForBackground() {
+                    cancelRepeat();
+                    stopPhrase();
+                    stopAudio();
+                    if (audioRecovery) {
+                        clearTimeout(errorTimeout);
+                        clearTimeout(keyingAdvanceTimeout);
+                        errorTimeout = null;
+                        ditDitDitCount = 0;
+                        leftDown = rightDown = false;
+                        _debouncerLeft.reset();
+                        _debouncerRight.reset();
+                        _keyer.reset();
+                        decoder.reset();
+                        window.speechSynthesis?.cancel();
+                        _sounder.markStale();
+                        firstPress = firstRelease = true;
                     }
+                    ui.keying = ui.playing = false;
+                    ui.count = 0;
+                    keyedCharacter = '';
+                    noSleep.disable();
+                    redraw();
+                }
+                document.onvisibilitychange = function() {
+                    if (document.hidden) pauseForBackground();
                 };
+                if (audioRecovery) window.addEventListener('pagehide', pauseForBackground);
                 window.onblur = function(e) {
                     cancelRepeat();
                     stopAudio();
